@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/priv_access",
+  "crates/priv_access_driver",
+]
