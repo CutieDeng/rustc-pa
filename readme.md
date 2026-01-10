@@ -37,6 +37,13 @@ env RUSTC_WRAPPER=target/debug/priv_access_driver \
 ```
 示例测试将读取/写入私有字段，验证 wrapper 生效。
 
+## 发布与分发（GitHub）
+- 不上 crates.io，直接在 GitHub 发布构建好的 `rustc-pa` 二进制。
+- 建议流程：
+  - `cargo build -p priv_access_driver --release`，产物位于 `target/release/priv_access_driver`。
+  - 在 Git 标签对应的 Release 附带各平台构建产物（可重命名为 `rustc-pa` 便于使用）。
+  - 文档示例统一使用 `RUSTC_WRAPPER=/path/to/rustc-pa`，避免用户额外配置。
+
 ## 代码示例：跨模块越权读取与指针写入
 ```rust
 // src/private_types.rs （被访问方，独立模块）
